@@ -29,12 +29,22 @@ section{padding-block:clamp(52px,7vw,80px);border-top:1px solid var(--line)}
 header{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:28px;min-height:62px}.nm{white-space:nowrap;font:600 20px var(--head);letter-spacing:-.04em;text-decoration:none}
 nav{display:flex;gap:22px;margin-left:auto;font:500 15px var(--head);letter-spacing:-.03em}nav a{word-spacing:-.28em;text-decoration:none;padding:10px 0}nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--tag);text-decoration-thickness:2px}
+#mb{display:none}
+@media(max-width:780px){
+.js{scroll-padding-top:68px}.js header .w{flex-wrap:nowrap;justify-content:space-between;min-height:58px;padding-top:0}
+.js #mb{display:grid;gap:6px;place-content:center;width:46px;height:46px;margin-right:-11px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+#mb i{display:block;width:24px;height:2px;background:currentColor;transition:transform .18s,opacity .18s}
+#mb[aria-expanded=true] i:nth-child(1){transform:translateY(8px) rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){opacity:0}#mb[aria-expanded=true] i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.js nav{display:none;position:absolute;left:0;right:0;top:100%;width:auto;gap:0;padding:4px max(18px,3vw) 10px;background:var(--bg);border-block:1px solid var(--line);font-size:17px}
+.js #mb[aria-expanded=true]+nav{display:block}.js nav a{display:block;padding:13px 0}.js nav a+a{border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){#mb i{transition:none}}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center;padding-block:clamp(36px,5vw,56px)}
 .wave{border:1px solid var(--line);background:var(--alt)}.wave svg{display:block;width:100%}.gl{stroke:var(--dot);fill:none}.wv{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;fill:none}
 .hi{text-align:center}h1{font-size:clamp(33px,4.1vw,48px);line-height:1.12;letter-spacing:-.055em}.hi .d{margin-top:16px;font-size:20px}.hi .bt{justify-content:center;margin-top:26px}
 @media(max-width:780px){header .w{flex-wrap:wrap;gap:0;padding-top:4px}nav{order:3;width:100%;margin:0;overflow-x:auto;scrollbar-width:none;gap:20px}nav a{flex:none}html{scroll-padding-top:100px}.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
 </style>
-<header id="top"><div class="w"><a class="nm" href="#top">Sharukesh Alagiri</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#contact">Get in touch</a></nav></div></header>
+<header id="top"><div class="w"><a class="nm" href="#top">Sharukesh Alagiri</a><button id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button><nav id="menu" aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#contact">Get in touch</a></nav></div></header>
 <main>
 <div class="w hero"><div class="wave"><svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Drawing of a sound wave"><path class="gl" d="M0 65H500M0 130H500M0 195H500M125 0V260M250 0V260M375 0V260"/><path class="wv" d="M16.0 127.0V133.0M22.5 127.0V133.0M29.0 127.0V133.0M35.5 127.0V133.0M42.0 127.0V133.0M48.5 126.7V133.3M55.0 122.4V137.6M61.5 118.9V141.1M68.0 110.7V149.3M74.5 119.8V140.2M81.0 100.9V159.1M87.5 97.1V162.9M94.0 93.0V167.0M100.5 96.2V163.8M107.0 118.8V141.2M113.5 111.8V148.2M120.0 118.6V141.4M126.5 116.6V143.4M133.0 117.9V142.1M139.5 122.3V137.7M146.0 111.2V148.8M152.5 110.2V149.8M159.0 80.2V179.8M165.5 79.8V180.2M172.0 91.2V168.8M178.5 75.3V184.7M185.0 90.7V169.3M191.5 46.8V213.2M198.0 75.0V185.0M204.5 90.2V169.8M211.0 101.1V158.9M217.5 114.7V145.3M224.0 105.3V154.7M230.5 117.7V142.3M237.0 119.1V140.9M243.5 121.4V138.6M250.0 119.8V140.2M256.5 97.6V162.4M263.0 98.0V162.0M269.5 81.3V178.7M276.0 103.3V156.7M282.5 106.7V153.3M289.0 99.4V160.6M295.5 113.3V146.7M302.0 114.5V145.5M308.5 124.0V136.0M315.0 120.8V139.2M321.5 110.9V149.1M328.0 100.9V159.1M334.5 70.2V189.8M341.0 95.8V164.2M347.5 76.7V183.3M354.0 77.1V182.9M360.5 67.9V192.1M367.0 58.6V201.4M373.5 103.9V156.1M380.0 105.8V154.2M386.5 119.9V140.1M393.0 120.6V139.4M399.5 123.0V137.0M406.0 126.1V133.9M412.5 122.0V138.0M419.0 122.9V137.1M425.5 107.8V152.2M432.0 101.8V158.2M438.5 110.9V149.1M445.0 114.9V145.1M451.5 126.4V133.6M458.0 126.0V134.0M464.5 127.0V133.0M471.0 127.0V133.0M477.5 127.0V133.0M484.0 127.0V133.0"/></svg></div><div class="hi"><h1>Sharukesh Alagiri</h1><p class="d"><b>Pre-Final CSE Undergrad @ AU-MIT</b><br>Keen to dive into LLM products and backend systems.</p><p class="bt"><a class="m" href="#contact">Get in touch</a><a href="https://github.com/sharukeshalagiri">GitHub</a><a href="https://www.linkedin.com/in/sharukeshalagiri/">LinkedIn</a></p></div></div>
 <style>
@@ -98,6 +108,12 @@ b.addEventListener('click',()=>b.classList.toggle('off'));
 }
 </script>
 <script>
+{
+const m=document.getElementById('mb'),set=v=>{m.setAttribute('aria-expanded',v);m.setAttribute('aria-label',v?'Close menu':'Menu')};
+m.addEventListener('click',()=>set(m.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!m.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.getAttribute('aria-expanded')==='true'){set(false);m.focus()}});
+}
 document.querySelectorAll('.mr').forEach(b=>b.addEventListener('click',()=>{
   const open=b.getAttribute('aria-expanded')!=='true';
   b.setAttribute('aria-expanded',open);b.textContent=open?'Hide details':'Show details';
